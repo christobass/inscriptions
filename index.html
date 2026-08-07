@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inscription à la formation robotique et programmation Crazy Hub pour enfants de 5 à 19 ans au Burkina Faso.">
+  <title>Crazy Hub - Formation Robotique</title>
+  <style>
+    :root {
+      --ink: #101827;
+      --muted: #5d667a;
+      --line: #d9e2ef;
+      --paper: #ffffff;
+      --blue: #126bff;
+      --blue-dark: #0646b8;
+      --orange: #ff8a1f;
+      --yellow: #ffd53d;
+      --green: #12805c;
+      --red: #c2412d;
+      --bg: #f6f9ff;
+      --shadow: 0 18px 50px rgba(16, 24, 39, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 213, 61, 0.32), transparent 26rem),
+        radial-gradient(circle at 100% 14%, rgba(18, 107, 255, 0.16), transparent 28rem),
+        linear-gradient(180deg, #f9fbff 0%, #edf4ff 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      width: 100%;
+      border-bottom: 1px solid rgba(217, 226, 239, 0.82);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner,
+    .main,
+    .footer-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-mark {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue) 0%, #6726ff 58%, var(--orange) 100%);
+      box-shadow: 0 10px 28px rgba(18, 107, 255, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before,
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+    }
+
+    .logo-mark::before {
+      width: 22px;
+      height: 16px;
+      border-radius: 5px;
+      top: 17px;
+      left: 12px;
+      box-shadow: 0 -9px 0 -6px currentColor;
+    }
+
+    .logo-mark::after {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      top: 23px;
+      left: 18px;
+      box-shadow: 9px 0 0 currentColor, -9px 16px 0 rgba(255,255,255,0.65), 18px 16px 0 rgba(255,255,255,0.65);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1.1;
+    }
+
+    .tagline {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .header-contact {
+      display: none;
+      color: var(--blue-dark);
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .main {
+      flex: 1;
+      display: grid;
+      gap: 28px;
+      padding: 34px 0 42px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding-top: 8px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--blue-dark);
+      font-weight: 900;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--orange);
+      box-shadow: 14px 0 0 var(--yellow), 28px 0 0 var(--blue);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 13ch;
+      color: var(--ink);
+      font-size: clamp(2.45rem, 11vw, 5.6rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      margin: 18px 0 0;
+      max-width: 670px;
+      color: #283247;
+      font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+      font-weight: 650;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-points li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #2f3b52;
+      font-weight: 700;
+    }
+
+    .hero-points li::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      flex: 0 0 auto;
+      border-radius: 3px;
+      background: var(--orange);
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.55);
+    }
+
+    .tech-visual {
+      min-height: 300px;
+      border: 1px solid rgba(217, 226, 239, 0.9);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(18,107,255,0.08) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(18,107,255,0.08) 1px, transparent 1px),
+        linear-gradient(145deg, #ffffff 0%, #eaf2ff 100%);
+      background-size: 34px 34px, 34px 34px, auto;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .robot-panel {
+      position: absolute;
+      inset: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-content: center;
+      justify-items: center;
+      gap: 16px;
+    }
+
+    .robot-head {
+      width: min(210px, 58vw);
+      aspect-ratio: 1.35;
+      border: 6px solid var(--ink);
+      border-radius: 8px;
+      background: linear-gradient(160deg, #fff 0%, #dce9ff 100%);
+      position: relative;
+      box-shadow: 14px 14px 0 rgba(255, 138, 31, 0.2);
+    }
+
+    .robot-head::before {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 34px;
+      left: 50%;
+      top: -40px;
+      transform: translateX(-50%);
+      background: var(--ink);
+      border-radius: 5px;
+    }
+
+    .robot-head::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 50%;
+      top: -58px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 7px rgba(255, 138, 31, 0.2);
+    }
+
+    .robot-eye {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      top: 42%;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: inset 0 0 0 8px #fff;
+    }
+
+    .robot-eye.left {
+      left: 24%;
+    }
+
+    .robot-eye.right {
+      right: 24%;
+    }
+
+    .circuit-node {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 6px rgba(255, 213, 61, 0.22);
+    }
+
+    .circuit-node.one {
+      left: 26px;
+      top: 34px;
+    }
+
+    .circuit-node.two {
+      right: 42px;
+      top: 76px;
+      background: var(--orange);
+      box-shadow: 0 0 0 6px rgba(255, 138, 31, 0.2);
+    }
+
+    .circuit-node.three {
+      left: 46px;
+      bottom: 42px;
+      background: var(--blue);
+      box-shadow: 0 0 0 6px rgba(18, 107, 255, 0.16);
+    }
+
+    .code-strip {
+      width: min(330px, 78vw);
+      display: grid;
+      gap: 8px;
+    }
+
+    .code-strip span {
+      display: block;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue) 0 28%, var(--orange) 28% 42%, rgba(16,24,39,0.14) 42% 100%);
+    }
+
+    .code-strip span:nth-child(2) {
+      width: 78%;
+      background: linear-gradient(90deg, var(--orange) 0 18%, var(--blue) 18% 62%, rgba(16,24,39,0.14) 62% 100%);
+    }
+
+    .code-strip span:nth-child(3) {
+      width: 88%;
+      background: linear-gradient(90deg, var(--yellow) 0 34%, var(--blue) 34% 54%, rgba(16,24,39,0.14) 54% 100%);
+    }
+
+    .signup {
+      background: var(--paper);
+      border: 1px solid rgba(217, 226, 239, 0.95);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .form-heading {
+      padding: 22px 20px 0;
+    }
+
+    .form-heading h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 7vw, 2.3rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .form-heading p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      padding: 22px 20px 24px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      color: #202b40;
+      font-size: 0.95rem;
+      font-weight: 850;
+    }
+
+    input {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid #cbd7e8;
+      border-radius: 8px;
+      padding: 14px 15px;
+      color: var(--ink);
+      background: #fbfdff;
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(18, 107, 255, 0.15);
+    }
+
+    input:user-invalid {
+      border-color: var(--red);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .submit-row {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    button {
+      min-height: 58px;
+      border: 0;
+      border-radius: 8px;
+      padding: 15px 20px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      box-shadow: 0 14px 28px rgba(18, 107, 255, 0.28);
+      font: inherit;
+      font-size: 1.08rem;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px rgba(18, 107, 255, 0.34);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.72;
+      transform: none;
+    }
+
+    .status {
+      display: none;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-weight: 750;
+      line-height: 1.35;
+    }
+
+    .status.is-visible {
+      display: block;
+    }
+
+    .status.success {
+      color: #064b37;
+      background: #ddf8ec;
+      border: 1px solid rgba(18, 128, 92, 0.22);
+    }
+
+    .status.error {
+      color: #7b2416;
+      background: #fff0eb;
+      border: 1px solid rgba(194, 65, 45, 0.24);
+    }
+
+    .site-footer {
+      background: #101827;
+      color: #fff;
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 10px;
+      padding: 24px 0;
+    }
+
+    .footer-title {
+      margin: 0;
+      font-weight: 950;
+      font-size: 1.08rem;
+    }
+
+    .footer-contact {
+      margin: 0;
+      color: #d7e2f5;
+      font-weight: 650;
+    }
+
+    .footer-contact a {
+      color: #fff;
+      font-weight: 850;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    @media (min-width: 680px) {
+      .header-contact {
+        display: inline-flex;
+      }
+
+      .main {
+        padding-top: 48px;
+      }
+
+      .hero-points {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .field.wide {
+        grid-column: 1 / -1;
+      }
+
+      .form-heading,
+      form {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .main {
+        gap: 40px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      }
+
+      .tech-visual {
+        min-height: 420px;
+      }
+
+      .signup {
+        width: min(850px, 100%);
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand" aria-label="Crazy Hub">
+          <div class="logo-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <p class="brand-title">Crazy Hub</p>
+            <p class="tagline">Oser, Apprendre, Innover</p>
+          </div>
+        </div>
+        <a class="header-contact" href="https://api.whatsapp.com/send?phone=22665000917">WhatsApp +226 65 00 09 17</a>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Formation robotique au Burkina Faso</p>
+          <h1 id="hero-title">Les jeunes construisent le futur.</h1>
+          <p class="hero-lead">
+            Crazy Hub initie les enfants et adolescents de 5 à 19 ans à la robotique,
+            à la programmation et à la résolution de problèmes concrets.
+          </p>
+          <ul class="hero-points" aria-label="Points forts">
+            <li>Robots et projets pratiques</li>
+            <li>Programmation adaptée à l'âge</li>
+            <li>Encadrement local et progressif</li>
+          </ul>
+        </div>
+
+        <div class="tech-visual" aria-hidden="true">
+          <div class="circuit-node one"></div>
+          <div class="circuit-node two"></div>
+          <div class="circuit-node three"></div>
+          <div class="robot-panel">
+            <div class="robot-head">
+              <span class="robot-eye left"></span>
+              <span class="robot-eye right"></span>
+            </div>
+            <div class="code-strip">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="signup" aria-labelledby="signup-title">
+        <div class="form-heading">
+          <h2 id="signup-title">Inscription à Crazy Hub</h2>
+          <p>Remplissez les informations de l'enfant. La suite se fait automatiquement sur WhatsApp.</p>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="field wide">
+              <label for="childName">Nom et prénom de l'enfant</label>
+              <input id="childName" name="childName" type="text" autocomplete="name" placeholder="Ex: Awa Ouedraogo" required>
+            </div>
+
+            <div class="field">
+              <label for="age">Âge</label>
+              <input id="age" name="age" type="number" inputmode="numeric" min="5" max="19" placeholder="Ex: 12" required>
+            </div>
+
+            <div class="field">
+              <label for="classLevel">Classe</label>
+              <input id="classLevel" name="classLevel" type="text" placeholder="Ex: CE2, 6ème, Terminale" required>
+            </div>
+
+            <div class="field">
+              <label for="neighborhood">Quartier</label>
+              <input id="neighborhood" name="neighborhood" type="text" placeholder="Ex: Zone 1, Gounghin, Karpala" required>
+            </div>
+
+            <div class="field">
+              <label for="parentContact">contact WhatsApp du parent</label>
+              <input
+                id="parentContact"
+                name="parentContact"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="Ex: M. Kone +226 65 00 09 17"
+                pattern="^.{2,}\\+226[\\s.-]?(5[0-8]|6[0-8]|7[0-9])[\\s.-]?\\d{2}[\\s.-]?\\d{2}[\\s.-]?\\d{2}$"
+                required
+              >
+              <span class="hint">numéro WhatsApp.</span>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button id="submitButton" type="submit">S'inscrire</button>
+            <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-title">Crazy Hub</p>
+        <p class="footer-contact">
+          Contact : <a href="https://api.whatsapp.com/send?phone=22665000917">WhatsApp +226 65 00 09 17</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Remplacez cette valeur par l'URL de l'application Web Apps Script déployée.
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzyXV_M1wXJjIpyVO8ZGYuG8XkCupwwnUVzkdOydE-xkWTtce8r4AZgdfTQSGyYBwe6/exec";
+    const WHATSAPP_PHONE = "22665000917";
+    const REDIRECT_DELAY_MS = 1600;
+
+    const form = document.querySelector("#registrationForm");
+    const submitButton = document.querySelector("#submitButton");
+    const statusBox = document.querySelector("#formStatus");
+
+    function setStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = "status is-visible " + type;
+    }
+
+    function getFormData() {
+      return {
+        childName: form.elements.childName.value.trim(),
+        age: form.elements.age.value.trim(),
+        classLevel: form.elements.classLevel.value.trim(),
+        neighborhood: form.elements.neighborhood.value.trim(),
+        parentContact: form.elements.parentContact.value.trim()
+      };
+    }
+
+    function buildWhatsAppUrl(data) {
+      const message = [
+        "Bonjour Crazy Hub, je souhaite confirmer une inscription.",
+        "",
+        "Nom enfant : " + data.childName,
+        "Âge : " + data.age + " ans",
+        "Classe : " + data.classLevel,
+        "Quartier : " + data.neighborhood,
+        "Contact parent : " + data.parentContact
+      ].join("\n");
+
+      return "https://api.whatsapp.com/send?phone=" + WHATSAPP_PHONE + "&text=" + encodeURIComponent(message);
+    }
+
+    function redirectToWhatsApp(data) {
+      window.location.href = buildWhatsAppUrl(data);
+    }
+
+    function endpointIsConfigured() {
+      return GOOGLE_SCRIPT_URL.includes("script.google.com/macros/s/") &&
+        !GOOGLE_SCRIPT_URL.includes("REMPLACEZ_PAR_VOTRE_URL_DE_WEB_APP");
+    }
+
+    async function sendToGoogleSheet(data) {
+      if (!endpointIsConfigured()) {
+        throw new Error("L'URL Google Apps Script n'est pas encore configurée.");
+      }
+
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) {
+        throw new Error("Google Apps Script a retourné une erreur.");
+      }
+
+      const result = await response.json();
+      if (!result.ok) {
+        throw new Error(result.error || "L'enregistrement dans Google Sheet a échoué.");
+      }
+
+      return result;
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = getFormData();
+      submitButton.disabled = true;
+      submitButton.textContent = "Envoi en cours...";
+      setStatus("Envoi de l'inscription en cours...", "success");
+
+      try {
+        await sendToGoogleSheet(data);
+        setStatus("Inscription envoyée ! Vous allez être redirigé vers WhatsApp...", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus("L'envoi vers Google Sheet n'a pas pu être confirmé. Vous allez quand même être redirigé vers WhatsApp pour finaliser l'inscription.", "error");
+      }
+
+      window.setTimeout(function () {
+        redirectToWhatsApp(data);
+      }, REDIRECT_DELAY_MS);
+    });
+  </script>
+</body>
+</html>
